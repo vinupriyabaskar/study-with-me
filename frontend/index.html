@@ -1,0 +1,2060 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study With Me — Study Tracker & Planner</title>
+  <style>
+:root {
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --surface-alt: #f8fafc;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --primary-soft: #eef2ff;
+  --success: #10b981;
+  --success-soft: #ecfdf5;
+  --warning: #f59e0b;
+  --warning-soft: #fffbeb;
+  --danger: #ef4444;
+  --danger-soft: #fef2f2;
+  --radius: 14px;
+  --radius-sm: 8px;
+  --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 12px rgba(15, 23, 42, 0.03);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Layout */
+.app-shell {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  padding: 24px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 6px;
+}
+
+.brand-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  color: #fff;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+}
+
+.brand-name {
+  font-weight: 700;
+  font-size: 17px;
+}
+
+.brand-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.nav-links {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border: none;
+  background: transparent;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-muted);
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.15s ease;
+}
+
+.nav-btn:hover {
+  background: var(--surface-alt);
+  color: var(--text);
+}
+
+.nav-btn.active {
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.sidebar-card {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  margin-top: auto;
+}
+
+.sidebar-card-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.sidebar-progress-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+
+.sidebar-footer {
+  display: flex;
+  justify-content: center;
+}
+
+/* Main Content */
+.main-content {
+  padding: 28px 32px;
+  max-width: 1240px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.topbar h1 {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.streak-pill {
+  background: var(--warning-soft);
+  color: #b45309;
+  border: 1px solid #fde68a;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Views */
+.view {
+  display: none;
+}
+
+.view.active {
+  display: block;
+}
+
+/* Summary Grid */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+}
+
+.stat-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.stat-value {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.stat-sub {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* Progress Bars */
+.progress-track {
+  width: 100%;
+  height: 8px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-track.compact {
+  margin-top: 10px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--primary);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.progress-fill.accent {
+  background: var(--success);
+}
+
+/* Today Two-Column Layout */
+.today-layout {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.panel-header h2 {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.panel-sub {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.badge {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* Schedule List */
+.schedule-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.block-card {
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  background: var(--surface);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.block-card.active-block {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+}
+
+.block-card.completed-block {
+  opacity: 0.72;
+  background: var(--surface-alt);
+}
+
+.block-meta {
+  font-size: 12px;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.block-title {
+  font-weight: 600;
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+
+.block-actual {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.block-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* Timer Panel */
+.mode-pill {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+.mode-pill.study {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.mode-pill.break {
+  background: var(--success-soft);
+  color: #047857;
+}
+
+.active-session-box {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-size: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 18px;
+}
+
+.active-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.timer-display-wrap {
+  display: flex;
+  justify-content: center;
+  margin: 12px 0 20px;
+}
+
+.timer-ring {
+  width: 210px;
+  height: 210px;
+  border-radius: 50%;
+  border: 8px solid var(--primary-soft);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.25s ease;
+}
+
+.timer-ring.break-mode {
+  border-color: var(--success-soft);
+}
+
+.timer-clock {
+  font-size: 44px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.timer-status-text {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.timer-presets {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.preset-btn {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--text-muted);
+}
+
+.preset-btn.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+.custom-timer-inputs {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+  justify-content: center;
+  margin-bottom: 14px;
+  font-size: 12px;
+}
+
+.custom-timer-inputs label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--text-muted);
+}
+
+.custom-timer-inputs input {
+  width: 72px;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.timer-controls {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.timer-quick-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  gap: 10px;
+}
+
+.fast-forward-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+/* Syllabus View */
+.syllabus-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.filter-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filter-pill {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  color: var(--text-muted);
+}
+
+.filter-pill.active {
+  background: var(--text);
+  color: #fff;
+  border-color: var(--text);
+}
+
+.subjects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 20px;
+}
+
+.subject-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.subject-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.subject-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.color-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.chapter-group {
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+
+.chapter-title {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.topic-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  gap: 10px;
+}
+
+.topic-row:hover {
+  background: var(--surface-alt);
+}
+
+.topic-name {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.topic-diff {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.status-select {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--surface);
+}
+
+.status-Not-Started { color: var(--text-muted); background: var(--surface-alt); }
+.status-In-Progress { color: var(--primary); background: var(--primary-soft); border-color: #c7d2fe; }
+.status-Needs-Revision { color: #b45309; background: var(--warning-soft); border-color: #fde68a; }
+.status-Completed { color: #047857; background: var(--success-soft); border-color: #a7f3d0; }
+
+/* Analytics View */
+.analytics-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.pva-list, .coverage-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pva-row, .coverage-row {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  background: var(--surface-alt);
+}
+
+.pva-top, .coverage-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.variance-badge {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.variance-on { background: var(--success-soft); color: #047857; }
+.variance-under { background: var(--warning-soft); color: #b45309; }
+.variance-over { background: var(--primary-soft); color: var(--primary); }
+
+/* Buttons */
+.btn {
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 9px 15px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.btn-sm {
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+}
+
+.btn-secondary {
+  background: var(--surface-alt);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.btn-secondary:hover {
+  background: #e2e8f0;
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.btn-ghost:hover {
+  background: var(--surface-alt);
+  color: var(--text);
+}
+
+.btn-success {
+  background: var(--success);
+  color: #fff;
+}
+
+.icon-btn {
+  border: none;
+  background: transparent;
+  font-size: 16px;
+  cursor: pointer;
+  color: var(--text-muted);
+  padding: 4px 8px;
+}
+
+/* Modals */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  z-index: 50;
+}
+
+.modal {
+  background: var(--surface);
+  border-radius: var(--radius);
+  width: 100%;
+  max-width: 440px;
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.2);
+  overflow: hidden;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.modal-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.modal-body label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.modal-body input, .modal-body select {
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: #0f172a;
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.2);
+  z-index: 60;
+}
+
+/* Exam Marks Table */
+.table-wrap {
+  overflow-x: auto;
+}
+
+.marks-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.marks-table th,
+.marks-table td {
+  text-align: left;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.marks-table th {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  background: var(--surface-alt);
+}
+
+.marks-table tbody tr:hover {
+  background: var(--surface-alt);
+}
+
+.score-pill {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.score-high { background: var(--success-soft); color: #047857; }
+.score-mid { background: var(--warning-soft); color: #b45309; }
+.score-low { background: var(--danger-soft); color: #b91c1c; }
+
+/* Responsive */
+@media (max-width: 1120px) {
+  .summary-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 960px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+  .sidebar {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    padding: 16px;
+  }
+  .nav-links {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .summary-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .today-layout, .analytics-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .main-content {
+    padding: 18px 14px;
+  }
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+</style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">📚</div>
+        <div>
+          <div class="brand-name">Study With Me</div>
+          <div class="brand-sub">✨ Tracker & Planner</div>
+        </div>
+      </div>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <button class="nav-btn active" data-view="today">
+          <span class="nav-icon">⏰</span>
+          <span>Today & Timer</span>
+        </button>
+        <button class="nav-btn" data-view="syllabus">
+          <span class="nav-icon">📖</span>
+          <span>Syllabus</span>
+        </button>
+        <button class="nav-btn" data-view="analytics">
+          <span class="nav-icon">📊</span>
+          <span>Planned vs. Actual</span>
+        </button>
+        <button class="nav-btn" data-view="marks">
+          <span class="nav-icon">📝</span>
+          <span>Exam Marks</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-card">
+        <div class="sidebar-card-label">Overall Syllabus</div>
+        <div class="sidebar-progress-row">
+          <strong id="sidebar-syllabus-pct">0%</strong>
+          <span id="sidebar-syllabus-count">0 / 0 topics</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="sidebar-syllabus-bar" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="btn btn-ghost btn-sm" id="reset-demo-btn" title="Restore sample data">
+          ↺ Reset Demo Data
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Top Header -->
+      <header class="topbar">
+        <div>
+          <h1 id="view-title">📅 Today's Study Plan</h1>
+          <p class="subtitle" id="today-date-label">Thursday, Dec 10</p>
+        </div>
+        <div class="topbar-actions">
+          <div class="badge" id="api-status-badge" title="Backend API status">🔴 API Offline</div>
+          <div class="streak-pill" title="Consecutive study days">
+            🔥 <span id="streak-count">5</span>-day streak
+          </div>
+          <button class="btn btn-secondary" id="open-add-mark-btn">+ 📝 Add Mark</button>
+          <button class="btn btn-primary" id="open-add-block-btn">+ ⏱️ Add Study Block</button>
+        </div>
+      </header>
+
+      <!-- VIEW 1: TODAY & TIMER -->
+      <section class="view active" id="view-today">
+        <!-- Quick Daily Summary -->
+        <div class="summary-grid" aria-label="Quick Daily Summary">
+          <div class="stat-card">
+            <div class="stat-label">⏱️ Actual vs. Planned</div>
+            <div class="stat-value" id="summary-time-val">0h 0m / 0h 0m</div>
+            <div class="stat-sub" id="summary-time-diff">On track</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">✅ Topics Covered Today</div>
+            <div class="stat-value" id="summary-topics-val">0</div>
+            <div class="stat-sub" id="summary-topics-sub">0 blocks completed</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">☕ Breaks Taken</div>
+            <div class="stat-value" id="summary-breaks-val">0</div>
+            <div class="stat-sub" id="summary-breaks-sub">0m total break time</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">🎯 Daily Study Goal</div>
+            <div class="stat-value" id="summary-goal-val">0%</div>
+            <div class="progress-track compact">
+              <div class="progress-fill accent" id="summary-goal-bar" style="width: 0%"></div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">📝 Avg Exam Score</div>
+            <div class="stat-value" id="summary-marks-val">0%</div>
+            <div class="stat-sub" id="summary-marks-sub">0 exams logged</div>
+          </div>
+        </div>
+
+        <div class="today-layout">
+          <!-- Left: Time-Blocked Schedule -->
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>🗓️ Time-Blocked Schedule</h2>
+                <p class="panel-sub">Click "▶ Focus" on any block to run the study timer</p>
+              </div>
+              <span class="badge" id="blocks-remaining-badge">0 remaining</span>
+            </div>
+
+            <div class="schedule-list" id="schedule-list">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Right: Focus & Break Timer -->
+          <div class="panel timer-panel">
+            <div class="panel-header">
+              <h2>⏳ Focus & Break Timer</h2>
+              <span class="mode-pill study" id="timer-mode-pill">📚 Study Mode</span>
+            </div>
+
+            <div class="active-session-box" id="active-session-box">
+              <span class="active-label">Linked Session:</span>
+              <strong id="active-session-name">No block selected (Free Study)</strong>
+            </div>
+
+            <div class="timer-display-wrap">
+              <div class="timer-ring" id="timer-ring">
+                <div class="timer-clock" id="timer-clock">25:00</div>
+                <div class="timer-status-text" id="timer-status-text">Ready to focus</div>
+              </div>
+            </div>
+
+            <div class="timer-presets" role="group" aria-label="Timer presets">
+              <button class="preset-btn active" data-study="25" data-break="5">25 / 5</button>
+              <button class="preset-btn" data-study="50" data-break="10">50 / 10</button>
+              <button class="preset-btn" data-study="45" data-break="15">45 / 15</button>
+              <button class="preset-btn" id="custom-preset-btn">Custom</button>
+            </div>
+
+            <div class="custom-timer-inputs hidden" id="custom-timer-inputs">
+              <label>Study (min)
+                <input type="number" id="custom-study-min" min="1" max="180" value="30" />
+              </label>
+              <label>Break (min)
+                <input type="number" id="custom-break-min" min="1" max="60" value="5" />
+              </label>
+              <button class="btn btn-sm btn-secondary" id="apply-custom-timer">Apply</button>
+            </div>
+
+            <div class="timer-controls">
+              <button class="btn btn-primary" id="timer-start-btn">▶ Start</button>
+              <button class="btn btn-secondary" id="timer-reset-btn">↺ Reset</button>
+              <button class="btn btn-outline" id="timer-switch-btn">☕ Switch to Break</button>
+            </div>
+
+            <div class="timer-quick-actions">
+              <button class="btn btn-sm btn-success" id="complete-active-block-btn">
+                ✓ Log & Complete Block
+              </button>
+              <label class="fast-forward-toggle" title="Speeds up timer 60x for quick prototype testing">
+                <input type="checkbox" id="demo-speed-toggle" />
+                <span>60x Demo Speed</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: SYLLABUS MANAGER -->
+      <section class="view" id="view-syllabus">
+        <div class="syllabus-toolbar">
+          <div class="filter-pills" role="group" aria-label="Filter topics by status">
+            <button class="filter-pill active" data-status="all">All Topics</button>
+            <button class="filter-pill" data-status="Not Started">Not Started</button>
+            <button class="filter-pill" data-status="In Progress">In Progress</button>
+            <button class="filter-pill" data-status="Needs Revision">Needs Revision</button>
+            <button class="filter-pill" data-status="Completed">Completed</button>
+          </div>
+          <button class="btn btn-primary" id="open-add-subject-btn">+ Add Subject</button>
+        </div>
+
+        <div class="subjects-grid" id="subjects-container">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- VIEW 3: PLANNED VS ACTUAL & ANALYTICS -->
+      <section class="view" id="view-analytics">
+        <div class="analytics-grid">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>⏱️ Planned vs. Actual Time (Today)</h2>
+                <p class="panel-sub">Compare scheduled minutes against actual logged focus time</p>
+              </div>
+            </div>
+            <div id="pva-session-list" class="pva-list">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>📚 Syllabus Coverage by Subject</h2>
+                <p class="panel-sub">Track completion and revision needs across all subjects</p>
+              </div>
+            </div>
+            <div id="coverage-breakdown-list" class="coverage-list">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: EXAM MARKS TRACKER -->
+      <section class="view" id="view-marks">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>📝 Exam Marks Tracker</h2>
+              <p class="panel-sub">Record and track your scores for every exam or test you attended</p>
+            </div>
+            <button class="btn btn-primary" id="open-add-mark-btn-2">+ 📝 Add Exam Mark</button>
+          </div>
+          <div class="table-wrap">
+            <table class="marks-table">
+              <thead>
+                <tr>
+                  <th>📅 Date</th>
+                  <th>📘 Subject</th>
+                  <th>📝 Exam / Test Name</th>
+                  <th>🎯 Marks Obtained</th>
+                  <th>📊 Percentage</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="marks-table-body">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL: Add Study Block -->
+  <div class="modal-backdrop hidden" id="add-block-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Schedule Study Block</h3>
+        <button class="icon-btn close-modal" data-close="add-block-modal">✕</button>
+      </div>
+      <form id="add-block-form" class="modal-body">
+        <label>Link to Syllabus Topic
+          <select id="block-topic-select" required></select>
+        </label>
+        <div class="form-row">
+          <label>Start Time
+            <input type="time" id="block-start-time" value="16:00" required />
+          </label>
+          <label>Planned Duration (min)
+            <input type="number" id="block-duration" min="10" max="240" step="5" value="50" required />
+          </label>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost close-modal" data-close="add-block-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Add to Today's Plan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Add Subject -->
+  <div class="modal-backdrop hidden" id="add-subject-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Add New Subject</h3>
+        <button class="icon-btn close-modal" data-close="add-subject-modal">✕</button>
+      </div>
+      <form id="add-subject-form" class="modal-body">
+        <label>Subject Name
+          <input type="text" id="subject-name-input" placeholder="e.g., Organic Chemistry" required />
+        </label>
+        <div class="form-row">
+          <label>Accent Color
+            <input type="color" id="subject-color-input" value="#4f46e5" />
+          </label>
+          <label>Target Exam Date (Optional)
+            <input type="date" id="subject-date-input" />
+          </label>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost close-modal" data-close="add-subject-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create Subject</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Add Topic -->
+  <div class="modal-backdrop hidden" id="add-topic-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Add Chapter / Topic</h3>
+        <button class="icon-btn close-modal" data-close="add-topic-modal">✕</button>
+      </div>
+      <form id="add-topic-form" class="modal-body">
+        <input type="hidden" id="topic-subject-id" />
+        <label>Chapter / Unit Name
+          <input type="text" id="topic-chapter-input" placeholder="e.g., Chapter 3: Thermodynamics" required />
+        </label>
+        <label>Topic Title
+          <input type="text" id="topic-title-input" placeholder="e.g., First Law & Enthalpy" required />
+        </label>
+        <label>Difficulty
+          <select id="topic-difficulty-input">
+            <option value="Easy">Easy</option>
+            <option value="Medium" selected>Medium</option>
+            <option value="Hard">Hard</option>
+          </select>
+        </label>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost close-modal" data-close="add-topic-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Add Topic</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Add Exam Mark -->
+  <div class="modal-backdrop hidden" id="add-mark-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>📝 Add Exam Mark</h3>
+        <button class="icon-btn close-modal" data-close="add-mark-modal">✕</button>
+      </div>
+      <form id="add-mark-form" class="modal-body">
+        <label>📘 Subject
+          <select id="mark-subject-select" required></select>
+        </label>
+        <label>📝 Exam / Test Name
+          <input type="text" id="mark-exam-name" placeholder="e.g., Mid-Term Quiz 1" required />
+        </label>
+        <div class="form-row">
+          <label>✅ Marks Obtained
+            <input type="number" id="mark-scored" min="0" step="0.5" placeholder="e.g., 42" required />
+          </label>
+          <label>🎯 Max Marks
+            <input type="number" id="mark-total" min="1" step="0.5" value="50" required />
+          </label>
+        </div>
+        <label>📅 Exam Date
+          <input type="date" id="mark-date" required />
+        </label>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost close-modal" data-close="add-mark-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Mark</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toast"></div>
+
+  <script>
+const STORAGE_KEY = "study_with_me_prototype_v2";
+
+function getInitialData() {
+  return {
+    streak: 5,
+    dailyGoalMinutes: 240,
+    breaksCount: 2,
+    breakMinutes: 15,
+    subjects: [
+      {
+        id: "sub-1",
+        name: "Mathematics",
+        color: "#4f46e5",
+        targetDate: "2027-02-15",
+        topics: [
+          { id: "t-1", chapter: "Unit 1: Calculus", title: "Limits & Continuity", status: "Completed", difficulty: "Easy" },
+          { id: "t-2", chapter: "Unit 1: Calculus", title: "Definite Integration", status: "In Progress", difficulty: "Hard" },
+          { id: "t-3", chapter: "Unit 2: Linear Algebra", title: "Eigenvalues & Eigenvectors", status: "Needs Revision", difficulty: "Medium" },
+          { id: "t-4", chapter: "Unit 2: Linear Algebra", title: "Vector Spaces", status: "Not Started", difficulty: "Hard" }
+        ]
+      },
+      {
+        id: "sub-2",
+        name: "Physics",
+        color: "#0ea5e9",
+        targetDate: "2027-02-20",
+        topics: [
+          { id: "t-5", chapter: "Ch 1: Mechanics", title: "Rotational Dynamics", status: "Completed", difficulty: "Hard" },
+          { id: "t-6", chapter: "Ch 2: Electromagnetism", title: "Gauss's Law", status: "In Progress", difficulty: "Medium" },
+          { id: "t-7", chapter: "Ch 2: Electromagnetism", title: "Faraday's Induction", status: "Not Started", difficulty: "Medium" }
+        ]
+      },
+      {
+        id: "sub-3",
+        name: "Computer Science",
+        color: "#10b981",
+        targetDate: "2027-03-01",
+        topics: [
+          { id: "t-8", chapter: "Algorithms", title: "Graph Traversal (BFS/DFS)", status: "Completed", difficulty: "Medium" },
+          { id: "t-9", chapter: "Algorithms", title: "Dynamic Programming Basics", status: "Needs Revision", difficulty: "Hard" },
+          { id: "t-10", chapter: "Databases", title: "Normalization & B-Trees", status: "Not Started", difficulty: "Easy" }
+        ]
+      }
+    ],
+    blocks: [
+      { id: "b-1", topicId: "t-1", startTime: "09:00", plannedMinutes: 50, actualMinutes: 55, status: "completed" },
+      { id: "b-2", topicId: "t-8", startTime: "10:15", plannedMinutes: 45, actualMinutes: 45, status: "completed" },
+      { id: "b-3", topicId: "t-2", startTime: "14:00", plannedMinutes: 50, actualMinutes: 15, status: "planned" },
+      { id: "b-4", topicId: "t-6", startTime: "16:00", plannedMinutes: 60, actualMinutes: 0, status: "planned" }
+    ],
+    marks: [
+      { id: "m-1", subjectId: "sub-1", examName: "Calculus Quiz 1", scored: 44, total: 50, date: "2026-12-03" },
+      { id: "m-2", subjectId: "sub-2", examName: "Mechanics Unit Test", scored: 38, total: 50, date: "2026-12-06" },
+      { id: "m-3", subjectId: "sub-3", examName: "Algorithms Lab Exam", scored: 92, total: 100, date: "2026-12-08" }
+    ]
+  };
+}
+
+let state = loadState();
+let currentView = "today";
+let syllabusFilter = "all";
+
+// Timer State
+let timerState = {
+  mode: "study", // "study" | "break"
+  studyMinutes: 25,
+  breakMinutes: 5,
+  remainingSeconds: 25 * 60,
+  running: false,
+  intervalId: null,
+  activeBlockId: "b-3",
+  elapsedStudySecondsThisRun: 0
+};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {
+    console.warn("Failed to parse saved state", e);
+  }
+  return getInitialData();
+}
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+function formatMinutes(mins) {
+  const h = Math.floor(mins / 60);
+  const m = Math.round(mins % 60);
+  return h > 0 ? `${h}h ${m}m` : `${m}m`;
+}
+
+function findTopicInfo(topicId) {
+  for (const sub of state.subjects) {
+    const topic = sub.topics.find((t) => t.id === topicId);
+    if (topic) return { subject: sub, topic };
+  }
+  return null;
+}
+
+function showToast(msg) {
+  const toast = document.getElementById("toast");
+  toast.textContent = msg;
+  toast.classList.remove("hidden");
+  clearTimeout(toast._timeout);
+  toast._timeout = setTimeout(() => toast.classList.add("hidden"), 2800);
+}
+
+/* ---------------- NAVIGATION ---------------- */
+document.querySelectorAll(".nav-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    currentView = btn.dataset.view;
+    document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+
+    document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
+    document.getElementById(`view-${currentView}`).classList.add("active");
+
+    const titles = {
+      today: "📅 Today's Study Plan",
+      syllabus: "📖 Syllabus Manager",
+      analytics: "📊 Planned vs. Actual & Coverage",
+      marks: "📝 Exam Marks Tracker"
+    };
+    document.getElementById("view-title").textContent = titles[currentView];
+    renderAll();
+  });
+});
+
+/* ---------------- RENDERING ---------------- */
+function renderAll() {
+  renderDateAndSidebar();
+  renderSummary();
+  renderSchedule();
+  renderTimerUI();
+  renderSyllabus();
+  renderAnalytics();
+  renderMarks();
+}
+
+function renderDateAndSidebar() {
+  const now = new Date();
+  document.getElementById("today-date-label").textContent = now.toLocaleDateString(undefined, {
+    weekday: "long",
+    month: "short",
+    day: "numeric"
+  });
+  document.getElementById("streak-count").textContent = state.streak;
+
+  const allTopics = state.subjects.flatMap((s) => s.topics);
+  const completedCount = allTopics.filter((t) => t.status === "Completed").length;
+  const pct = allTopics.length ? Math.round((completedCount / allTopics.length) * 100) : 0;
+
+  document.getElementById("sidebar-syllabus-pct").textContent = `${pct}%`;
+  document.getElementById("sidebar-syllabus-count").textContent = `${completedCount} / ${allTopics.length} topics`;
+  document.getElementById("sidebar-syllabus-bar").style.width = `${pct}%`;
+}
+
+function renderSummary() {
+  const totalPlanned = state.blocks.reduce((sum, b) => sum + b.plannedMinutes, 0);
+  const totalActual = state.blocks.reduce((sum, b) => sum + b.actualMinutes, 0);
+  const completedBlocks = state.blocks.filter((b) => b.status === "completed");
+  const uniqueTopics = new Set(completedBlocks.map((b) => b.topicId));
+
+  document.getElementById("summary-time-val").textContent =
+    `${formatMinutes(totalActual)} / ${formatMinutes(totalPlanned)}`;
+
+  const diff = totalActual - totalPlanned;
+  let diffText = "Exact match with plan";
+  if (diff > 0) diffText = `+${formatMinutes(diff)} over planned`;
+  else if (diff < 0) diffText = `${formatMinutes(Math.abs(diff))} remaining vs. plan`;
+  document.getElementById("summary-time-diff").textContent = diffText;
+
+  document.getElementById("summary-topics-val").textContent = uniqueTopics.size;
+  document.getElementById("summary-topics-sub").textContent =
+    `${completedBlocks.length} of ${state.blocks.length} blocks completed`;
+
+  document.getElementById("summary-breaks-val").textContent = state.breaksCount;
+  document.getElementById("summary-breaks-sub").textContent = `${state.breakMinutes}m total break time`;
+
+  const goalPct = Math.min(100, Math.round((totalActual / state.dailyGoalMinutes) * 100));
+  document.getElementById("summary-goal-val").textContent = `${goalPct}%`;
+  document.getElementById("summary-goal-bar").style.width = `${goalPct}%`;
+
+  const marks = state.marks || [];
+  const avgPct = marks.length
+    ? Math.round(marks.reduce((sum, m) => sum + (m.scored / m.total) * 100, 0) / marks.length)
+    : 0;
+  document.getElementById("summary-marks-val").textContent = `${avgPct}%`;
+  document.getElementById("summary-marks-sub").textContent = `${marks.length} exam(s) logged`;
+}
+
+function renderSchedule() {
+  const list = document.getElementById("schedule-list");
+  const sorted = [...state.blocks].sort((a, b) => a.startTime.localeCompare(b.startTime));
+  const remaining = sorted.filter((b) => b.status !== "completed").length;
+  document.getElementById("blocks-remaining-badge").textContent = `${remaining} remaining`;
+
+  if (sorted.length === 0) {
+    list.innerHTML = `<p class="panel-sub">No study blocks scheduled for today. Click "+ Add Study Block" to plan your day.</p>`;
+    return;
+  }
+
+  list.innerHTML = sorted
+    .map((block) => {
+      const info = findTopicInfo(block.topicId);
+      const subjectName = info ? info.subject.name : "General";
+      const topicTitle = info ? info.topic.title : "Free Study";
+      const color = info ? info.subject.color : "#4f46e5";
+      const isActive = timerState.activeBlockId === block.id;
+      const isDone = block.status === "completed";
+
+      return `
+        <div class="block-card ${isActive ? "active-block" : ""} ${isDone ? "completed-block" : ""}" style="border-left-color: ${color}">
+          <div>
+            <div class="block-meta">
+              <strong>${block.startTime}</strong>
+              <span>•</span>
+              <span>${subjectName}</span>
+              <span>•</span>
+              <span>Planned: ${block.plannedMinutes}m</span>
+            </div>
+            <div class="block-title">${topicTitle}</div>
+            <div class="block-actual">
+              Actual logged: <strong>${block.actualMinutes}m</strong>
+              ${isDone ? " • ✓ Completed" : ""}
+            </div>
+          </div>
+          <div class="block-actions">
+            ${
+              !isDone
+                ? `
+              <button class="btn btn-sm ${isActive ? "btn-primary" : "btn-secondary"}" onclick="selectBlockForTimer('${block.id}')">
+                ${isActive ? "Selected" : "▶ Focus"}
+              </button>
+              <button class="btn btn-sm btn-ghost" title="Move to tomorrow" onclick="rolloverBlock('${block.id}')">
+                ↪ Tomorrow
+              </button>
+            `
+                : `<span class="badge">Done</span>`
+            }
+          </div>
+        </div>
+      `;
+    })
+    .join("");
+}
+
+function renderTimerUI() {
+  const activeBlock = state.blocks.find((b) => b.id === timerState.activeBlockId);
+  const info = activeBlock ? findTopicInfo(activeBlock.topicId) : null;
+  document.getElementById("active-session-name").textContent = info
+    ? `${info.subject.name} — ${info.topic.title} (${activeBlock.startTime})`
+    : "No block selected (Free Study)";
+
+  const mins = String(Math.floor(timerState.remainingSeconds / 60)).padStart(2, "0");
+  const secs = String(timerState.remainingSeconds % 60).padStart(2, "0");
+  document.getElementById("timer-clock").textContent = `${mins}:${secs}`;
+
+  const modePill = document.getElementById("timer-mode-pill");
+  const ring = document.getElementById("timer-ring");
+  const switchBtn = document.getElementById("timer-switch-btn");
+
+  if (timerState.mode === "study") {
+    modePill.textContent = "📚 Study Mode";
+    modePill.className = "mode-pill study";
+    ring.classList.remove("break-mode");
+    switchBtn.textContent = "☕ Switch to Break";
+    document.getElementById("timer-status-text").textContent = timerState.running ? "Focusing..." : "Ready to focus";
+  } else {
+    modePill.textContent = "☕ Break Mode";
+    modePill.className = "mode-pill break";
+    ring.classList.add("break-mode");
+    switchBtn.textContent = "📚 Back to Study";
+    document.getElementById("timer-status-text").textContent = timerState.running ? "Recharging..." : "Break ready";
+  }
+
+  document.getElementById("timer-start-btn").textContent = timerState.running ? "⏸ Pause" : "▶ Start";
+}
+
+function renderSyllabus() {
+  const container = document.getElementById("subjects-container");
+  container.innerHTML = state.subjects
+    .map((sub) => {
+      const total = sub.topics.length;
+      const done = sub.topics.filter((t) => t.status === "Completed").length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+
+      const filteredTopics =
+        syllabusFilter === "all" ? sub.topics : sub.topics.filter((t) => t.status === syllabusFilter);
+
+      // Group by chapter
+      const chapters = {};
+      filteredTopics.forEach((t) => {
+        if (!chapters[t.chapter]) chapters[t.chapter] = [];
+        chapters[t.chapter].push(t);
+      });
+
+      const chapterHtml = Object.keys(chapters).length
+        ? Object.entries(chapters)
+            .map(
+              ([chap, topics]) => `
+            <div class="chapter-group">
+              <div class="chapter-title">${chap}</div>
+              ${topics
+                .map(
+                  (t) => `
+                <div class="topic-row">
+                  <div>
+                    <div class="topic-name">${t.title}</div>
+                    <div class="topic-diff">${t.difficulty}</div>
+                  </div>
+                  <select class="status-select status-${t.status.replace(/\s+/g, "-")}" onchange="updateTopicStatus('${sub.id}', '${t.id}', this.value)">
+                    ${["Not Started", "In Progress", "Needs Revision", "Completed"]
+                      .map((st) => `<option value="${st}" ${t.status === st ? "selected" : ""}>${st}</option>`)
+                      .join("")}
+                  </select>
+                </div>
+              `
+                )
+                .join("")}
+            </div>
+          `
+            )
+            .join("")
+        : `<p class="panel-sub">No topics match "${syllabusFilter}".</p>`;
+
+      return `
+        <div class="subject-card">
+          <div class="subject-header">
+            <div>
+              <div class="subject-title-row">
+                <span class="color-dot" style="background: ${sub.color}"></span>
+                <h3>${sub.name}</h3>
+              </div>
+              <div class="panel-sub">${done} / ${total} topics completed (${pct}%)</div>
+            </div>
+            <button class="btn btn-sm btn-secondary" onclick="openAddTopicModal('${sub.id}')">+ Topic</button>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width: ${pct}%; background: ${sub.color}"></div>
+          </div>
+          ${chapterHtml}
+        </div>
+      `;
+    })
+    .join("");
+}
+
+function renderAnalytics() {
+  const pvaList = document.getElementById("pva-session-list");
+  pvaList.innerHTML = state.blocks
+    .map((b) => {
+      const info = findTopicInfo(b.topicId);
+      const title = info ? `${info.subject.name}: ${info.topic.title}` : "Free Study";
+      const diff = b.actualMinutes - b.plannedMinutes;
+      let badgeClass = "variance-on";
+      let badgeText = "On Plan";
+      if (diff > 0) {
+        badgeClass = "variance-over";
+        badgeText = `+${diff}m`;
+      } else if (diff < 0) {
+        badgeClass = "variance-under";
+        badgeText = `${diff}m`;
+      }
+      const pct = b.plannedMinutes ? Math.min(100, Math.round((b.actualMinutes / b.plannedMinutes) * 100)) : 0;
+
+      return `
+        <div class="pva-row">
+          <div class="pva-top">
+            <strong>${title}</strong>
+            <span class="variance-badge ${badgeClass}">${badgeText}</span>
+          </div>
+          <div class="panel-sub" style="margin-bottom: 8px;">
+            Planned: ${b.plannedMinutes}m • Actual: ${b.actualMinutes}m
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width: ${pct}%"></div>
+          </div>
+        </div>
+      `;
+    })
+    .join("");
+
+  const covList = document.getElementById("coverage-breakdown-list");
+  covList.innerHTML = state.subjects
+    .map((s) => {
+      const total = s.topics.length;
+      const completed = s.topics.filter((t) => t.status === "Completed").length;
+      const revision = s.topics.filter((t) => t.status === "Needs Revision").length;
+      const pct = total ? Math.round((completed / total) * 100) : 0;
+
+      return `
+        <div class="coverage-row">
+          <div class="coverage-top">
+            <strong>${s.name}</strong>
+            <span><strong>${pct}%</strong> (${completed}/${total})</span>
+          </div>
+          <div class="progress-track" style="margin-bottom: 8px;">
+            <div class="progress-fill" style="width: ${pct}%; background: ${s.color}"></div>
+          </div>
+          <div class="panel-sub">
+            ${revision > 0 ? `${revision} topic(s) marked for revision` : "No pending revisions"}
+            ${s.targetDate ? ` • Target: ${s.targetDate}` : ""}
+          </div>
+        </div>
+      `;
+    })
+    .join("");
+}
+
+function renderMarks() {
+  const tbody = document.getElementById("marks-table-body");
+  const marks = [...(state.marks || [])].sort((a, b) => b.date.localeCompare(a.date));
+
+  if (marks.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="6" class="panel-sub">No exam marks logged yet. Click "+ 📝 Add Exam Mark" to record your first score!</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = marks
+    .map((m) => {
+      const sub = state.subjects.find((s) => s.id === m.subjectId);
+      const subName = sub ? sub.name : "General";
+      const subColor = sub ? sub.color : "#4f46e5";
+      const pct = Math.round((m.scored / m.total) * 100);
+      let scoreClass = "score-high";
+      if (pct < 50) scoreClass = "score-low";
+      else if (pct < 75) scoreClass = "score-mid";
+
+      return `
+        <tr>
+          <td>${m.date}</td>
+          <td><span class="color-dot" style="background:${subColor}; display:inline-block; margin-right:6px;"></span>${subName}</td>
+          <td><strong>${m.examName}</strong></td>
+          <td>${m.scored} / ${m.total}</td>
+          <td><span class="score-pill ${scoreClass}">${pct}%</span></td>
+          <td>
+            <button class="btn btn-sm btn-ghost" onclick="deleteMark('${m.id}')" title="Delete mark">🗑️</button>
+          </td>
+        </tr>
+      `;
+    })
+    .join("");
+}
+
+window.deleteMark = function (markId) {
+  state.marks = (state.marks || []).filter((m) => m.id !== markId);
+  saveState();
+  renderAll();
+  showToast("Exam mark removed.");
+};
+
+/* ---------------- TIMER LOGIC ---------------- */
+function startOrPauseTimer() {
+  if (timerState.running) {
+    pauseTimer();
+    return;
+  }
+  timerState.running = true;
+  const speedMultiplier = document.getElementById("demo-speed-toggle").checked ? 60 : 1;
+
+  timerState.intervalId = setInterval(() => {
+    const step = document.getElementById("demo-speed-toggle").checked ? 60 : 1;
+    timerState.remainingSeconds = Math.max(0, timerState.remainingSeconds - step);
+
+    if (timerState.mode === "study") {
+      timerState.elapsedStudySecondsThisRun += step;
+      if (timerState.elapsedStudySecondsThisRun >= 60) {
+        const minsToAdd = Math.floor(timerState.elapsedStudySecondsThisRun / 60);
+        timerState.elapsedStudySecondsThisRun %= 60;
+        logActualMinutesToActiveBlock(minsToAdd);
+      }
+    }
+
+    if (timerState.remainingSeconds === 0) {
+      handleTimerFinished();
+    }
+    renderTimerUI();
+  }, 1000);
+
+  renderTimerUI();
+}
+
+function pauseTimer() {
+  timerState.running = false;
+  clearInterval(timerState.intervalId);
+  timerState.intervalId = null;
+  renderTimerUI();
+}
+
+function resetTimer() {
+  pauseTimer();
+  timerState.remainingSeconds =
+    (timerState.mode === "study" ? timerState.studyMinutes : timerState.breakMinutes) * 60;
+  renderTimerUI();
+}
+
+function switchTimerMode(targetMode) {
+  pauseTimer();
+  timerState.mode = targetMode || (timerState.mode === "study" ? "break" : "study");
+  timerState.remainingSeconds =
+    (timerState.mode === "study" ? timerState.studyMinutes : timerState.breakMinutes) * 60;
+  renderTimerUI();
+}
+
+function handleTimerFinished() {
+  pauseTimer();
+  if (timerState.mode === "study") {
+    showToast("Study session complete! Switching to Break Mode.");
+    switchTimerMode("break");
+  } else {
+    state.breaksCount += 1;
+    state.breakMinutes += timerState.breakMinutes;
+    saveState();
+    showToast("Break finished! Ready for your next study block.");
+    switchTimerMode("study");
+    renderSummary();
+  }
+}
+
+function logActualMinutesToActiveBlock(mins) {
+  if (!timerState.activeBlockId) return;
+  const block = state.blocks.find((b) => b.id === timerState.activeBlockId);
+  if (block) {
+    block.actualMinutes += mins;
+    saveState();
+    renderSummary();
+    renderSchedule();
+  }
+}
+
+window.selectBlockForTimer = function (blockId) {
+  timerState.activeBlockId = blockId;
+  const block = state.blocks.find((b) => b.id === blockId);
+  if (block) {
+    switchTimerMode("study");
+    showToast("Block selected in Focus Timer.");
+  }
+  renderSchedule();
+  renderTimerUI();
+};
+
+window.rolloverBlock = function (blockId) {
+  state.blocks = state.blocks.filter((b) => b.id !== blockId);
+  if (timerState.activeBlockId === blockId) timerState.activeBlockId = null;
+  saveState();
+  showToast("Study block rolled over to tomorrow's plan.");
+  renderAll();
+};
+
+window.updateTopicStatus = function (subjectId, topicId, newStatus) {
+  const sub = state.subjects.find((s) => s.id === subjectId);
+  const topic = sub?.topics.find((t) => t.id === topicId);
+  if (topic) {
+    topic.status = newStatus;
+    saveState();
+    renderAll();
+    showToast(`Marked "${topic.title}" as ${newStatus}`);
+  }
+};
+
+document.getElementById("timer-start-btn").addEventListener("click", startOrPauseTimer);
+document.getElementById("timer-reset-btn").addEventListener("click", resetTimer);
+document.getElementById("timer-switch-btn").addEventListener("click", () => switchTimerMode());
+
+document.getElementById("complete-active-block-btn").addEventListener("click", () => {
+  const block = state.blocks.find((b) => b.id === timerState.activeBlockId);
+  if (!block) {
+    showToast("Select a study block first to log & complete it.");
+    return;
+  }
+  if (block.actualMinutes === 0) {
+    block.actualMinutes = block.plannedMinutes;
+  }
+  block.status = "completed";
+  const info = findTopicInfo(block.topicId);
+  if (info && info.topic.status === "Not Started") {
+    info.topic.status = "In Progress";
+  }
+  pauseTimer();
+  saveState();
+  showToast("Block completed and actual time logged!");
+  renderAll();
+});
+
+// Timer Presets
+document.querySelectorAll(".preset-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".preset-btn").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+
+    const customBox = document.getElementById("custom-timer-inputs");
+    if (btn.id === "custom-preset-btn") {
+      customBox.classList.remove("hidden");
+      return;
+    }
+    customBox.classList.add("hidden");
+    timerState.studyMinutes = Number(btn.dataset.study);
+    timerState.breakMinutes = Number(btn.dataset.break);
+    resetTimer();
+  });
+});
+
+document.getElementById("apply-custom-timer").addEventListener("click", () => {
+  const s = Math.max(1, Number(document.getElementById("custom-study-min").value) || 25);
+  const b = Math.max(1, Number(document.getElementById("custom-break-min").value) || 5);
+  timerState.studyMinutes = s;
+  timerState.breakMinutes = b;
+  resetTimer();
+  showToast(`Custom timer set: ${s}m study / ${b}m break`);
+});
+
+/* ---------------- SYLLABUS FILTERS & MODALS ---------------- */
+document.querySelectorAll(".filter-pill").forEach((pill) => {
+  pill.addEventListener("click", () => {
+    document.querySelectorAll(".filter-pill").forEach((p) => p.classList.remove("active"));
+    pill.classList.add("active");
+    syllabusFilter = pill.dataset.status;
+    renderSyllabus();
+  });
+});
+
+function openModal(id) {
+  document.getElementById(id).classList.remove("hidden");
+}
+function closeModal(id) {
+  document.getElementById(id).classList.add("hidden");
+}
+
+document.querySelectorAll(".close-modal").forEach((btn) => {
+  btn.addEventListener("click", () => closeModal(btn.dataset.close));
+});
+
+document.getElementById("open-add-block-btn").addEventListener("click", () => {
+  const select = document.getElementById("block-topic-select");
+  select.innerHTML = state.subjects
+    .map(
+      (s) => `
+      <optgroup label="${s.name}">
+        ${s.topics.map((t) => `<option value="${t.id}">${t.title} (${t.status})</option>`).join("")}
+      </optgroup>
+    `
+    )
+    .join("");
+  openModal("add-block-modal");
+});
+
+document.getElementById("add-block-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const topicId = document.getElementById("block-topic-select").value;
+  const startTime = document.getElementById("block-start-time").value;
+  const plannedMinutes = Number(document.getElementById("block-duration").value);
+
+  state.blocks.push({
+    id: "b-" + Date.now(),
+    topicId,
+    startTime,
+    plannedMinutes,
+    actualMinutes: 0,
+    status: "planned"
+  });
+  saveState();
+  closeModal("add-block-modal");
+  showToast("Study block added to today's schedule!");
+  renderAll();
+});
+
+document.getElementById("open-add-subject-btn").addEventListener("click", () => {
+  openModal("add-subject-modal");
+});
+
+document.getElementById("add-subject-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const name = document.getElementById("subject-name-input").value.trim();
+  const color = document.getElementById("subject-color-input").value;
+  const targetDate = document.getElementById("subject-date-input").value;
+
+  state.subjects.push({
+    id: "sub-" + Date.now(),
+    name,
+    color,
+    targetDate,
+    topics: []
+  });
+  saveState();
+  e.target.reset();
+  closeModal("add-subject-modal");
+  showToast(`Added subject "${name}"`);
+  renderAll();
+});
+
+window.openAddTopicModal = function (subjectId) {
+  document.getElementById("topic-subject-id").value = subjectId;
+  openModal("add-topic-modal");
+};
+
+document.getElementById("add-topic-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const subjectId = document.getElementById("topic-subject-id").value;
+  const chapter = document.getElementById("topic-chapter-input").value.trim();
+  const title = document.getElementById("topic-title-input").value.trim();
+  const difficulty = document.getElementById("topic-difficulty-input").value;
+
+  const sub = state.subjects.find((s) => s.id === subjectId);
+  if (sub) {
+    sub.topics.push({
+      id: "t-" + Date.now(),
+      chapter,
+      title,
+      status: "Not Started",
+      difficulty
+    });
+    saveState();
+    e.target.reset();
+    closeModal("add-topic-modal");
+    showToast(`Added topic "${title}"`);
+    renderAll();
+  }
+});
+
+document.getElementById("reset-demo-btn").addEventListener("click", () => {
+  pauseTimer();
+  state = getInitialData();
+  timerState.activeBlockId = "b-3";
+  saveState();
+  renderAll();
+  showToast("Demo data restored.");
+});
+
+function openAddMarkModal() {
+  const select = document.getElementById("mark-subject-select");
+  select.innerHTML = state.subjects.map((s) => `<option value="${s.id}">${s.name}</option>`).join("");
+  document.getElementById("mark-date").value = new Date().toISOString().split("T")[0];
+  openModal("add-mark-modal");
+}
+
+document.getElementById("open-add-mark-btn").addEventListener("click", openAddMarkModal);
+document.getElementById("open-add-mark-btn-2").addEventListener("click", openAddMarkModal);
+
+document.getElementById("add-mark-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const subjectId = document.getElementById("mark-subject-select").value;
+  const examName = document.getElementById("mark-exam-name").value.trim();
+  const scored = Number(document.getElementById("mark-scored").value);
+  const total = Number(document.getElementById("mark-total").value);
+  const date = document.getElementById("mark-date").value;
+
+  if (!state.marks) state.marks = [];
+  state.marks.push({
+    id: "m-" + Date.now(),
+    subjectId,
+    examName,
+    scored,
+    total,
+    date
+  });
+  saveState();
+  e.target.reset();
+  closeModal("add-mark-modal");
+  showToast(`Saved mark for "${examName}"!`);
+  renderAll();
+});
+
+// Initial render
+renderAll();
+
+</script>
+<script>
+(function() {
+  const API_BASE = "http://localhost:5000/api";
+  const badge = document.getElementById("api-status-badge");
+  fetch(API_BASE + "/health")
+    .then(r => r.json())
+    .then(d => {
+      if (d && d.status === "ok" && badge) {
+        badge.textContent = "🟢 API Connected";
+      }
+    })
+    .catch(() => {
+      if (badge) badge.textContent = "🔴 API Offline";
+    });
+})();
+</script>
+</body>
+</html>
+
+
